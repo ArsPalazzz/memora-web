@@ -99,6 +99,27 @@ import TranslateIcon from "@mui/icons-material/Translate";
 const PLAY_BUTTON_HEIGHT = 64;
 const DUEL_DEFAULT_CARD_COUNT = 10;
 
+const DESK_CARD_TILE_SIZE_SX = {
+  flex: {
+    xs: "0 0 44vw",
+    sm: "0 0 40vw",
+    md: "0 0 calc(33.333% - 8px)",
+    lg: "0 0 calc(25% - 8px)",
+  },
+  maxWidth: {
+    xs: "44vw",
+    sm: "40vw",
+    md: "200px",
+    lg: "220px",
+  },
+  height: {
+    xs: "44vw",
+    sm: "40vw",
+    md: "200px",
+    lg: "220px",
+  },
+} as const;
+
 export default function DeskClient() {
   const params = useParams() as { id: string };
   const { loading, authenticated } = useAuth();
@@ -770,24 +791,7 @@ export default function DeskClient() {
                           <Card
                             key={card.sub}
                             sx={{
-                              flex: {
-                                xs: "0 0 44vw",
-                                sm: "0 0 40vw",
-                                md: "0 0 calc(33.333% - 8px)",
-                                lg: "0 0 calc(25% - 8px)",
-                              },
-                              maxWidth: {
-                                xs: "44vw",
-                                sm: "40vw",
-                                md: "200px",
-                                lg: "220px",
-                              },
-                              height: {
-                                xs: "44vw",
-                                sm: "40vw",
-                                md: "200px",
-                                lg: "220px",
-                              },
+                              ...DESK_CARD_TILE_SIZE_SX,
                               scrollSnapAlign: "start",
                               boxShadow: 3,
                               display: "flex",
@@ -881,9 +885,7 @@ export default function DeskClient() {
                           <Box
                             key="empty"
                             sx={{
-                              flex: "0 0 44vw",
-                              maxWidth: "44vw",
-                              height: "44vw",
+                              ...DESK_CARD_TILE_SIZE_SX,
                               scrollSnapAlign: "start",
                               display: "flex",
                               alignItems: "center",
@@ -891,6 +893,7 @@ export default function DeskClient() {
                               px: 2,
                               py: 3,
                               textAlign: "center",
+                              cursor: "pointer",
                             }}
                             onClick={(e) => {
                               e.stopPropagation();
