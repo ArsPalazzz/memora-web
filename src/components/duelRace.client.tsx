@@ -21,6 +21,7 @@ import { DuelRaceView } from "@/components/duel/DuelRaceView";
 import { useDuelRace } from "@/hooks/useDuelRace";
 import { ROUTES } from "@/routes/paths";
 import { VIEWPORT_SHELL_SX } from "@/components/layout/viewport.constants";
+import { APP_CONTENT_COLUMN_SX } from "@/components/layout/content.constants";
 
 export default function DuelRaceClient() {
   const { id = "" } = useParams();
@@ -94,6 +95,15 @@ export default function DuelRaceClient() {
           boxSizing: "border-box",
         }}
       >
+        <Box
+          sx={{
+            ...APP_CONTENT_COLUMN_SX,
+            flex: 1,
+            minHeight: 0,
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
         <DuelRaceView
           payload={payload}
           currentCard={currentCard}
@@ -110,6 +120,7 @@ export default function DuelRaceClient() {
           opponentTrack={opponentTrack}
           disconnectBanner={disconnectBanner}
         />
+        </Box>
       </Box>
 
       <Menu

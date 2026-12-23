@@ -9,6 +9,7 @@ import { ROUTES } from "@/routes/paths";
 import ExploreIcon from "@mui/icons-material/Explore";
 import { BOTTOM_NAV_BAR_HEIGHT } from "./bottom-nav.constants";
 import { BOTTOM_NAV_Z_INDEX } from "./overlay.constants";
+import { APP_CONTENT_COLUMN_SX } from "./content.constants";
 
 export { BOTTOM_NAV_HEIGHT } from "./bottom-nav.constants";
 
@@ -68,6 +69,7 @@ export default function BottomNav() {
         value={value}
         onChange={handleChange}
         sx={{
+          ...APP_CONTENT_COLUMN_SX,
           height: BOTTOM_NAV_BAR_HEIGHT,
           padding: 0,
           bgcolor: "background.paper",

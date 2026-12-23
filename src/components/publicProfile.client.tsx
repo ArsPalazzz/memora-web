@@ -23,6 +23,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import Header from "@/components/layout/Header";
 import WithBottomNav from "@/components/layout/WithBottomNav";
+import { COLLECTION_GRID_SIZE } from "@/components/layout/content.constants";
 import { SectionLoader } from "@/components/ui/Loader";
 import { useProtectedRequest } from "@/utils/protected";
 import { getPublicProfileRequest, getMyProfileRequest } from "@/services/user/user";
@@ -376,7 +377,7 @@ export default function PublicProfileClient() {
             ) : (
               <Grid container spacing={2}>
                 {profile.desks.map((desk, index) => (
-                  <Grid size={{ xs: 12, sm: 6, lg: 4 }} key={desk.sub}>
+                  <Grid size={COLLECTION_GRID_SIZE} key={desk.sub}>
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}

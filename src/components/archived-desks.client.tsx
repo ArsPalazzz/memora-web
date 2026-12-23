@@ -14,6 +14,7 @@ import { Loader } from "@/components/ui/Loader";
 import Header from "@/components/layout/Header";
 import { useNavigate } from "react-router-dom";
 import WithBottomNav from "./layout/WithBottomNav";
+import { COLLECTION_GRID_SIZE } from "./layout/content.constants";
 import { motion } from "framer-motion";
 import { ROUTES } from "@/routes/paths";
 import { ArchivedDeskCard } from "./ui/ArchivedDeskCard";
@@ -90,7 +91,7 @@ export default function ArchivedDesksClient() {
                   };
 
                   return (
-                    <Grid size={{ xs: 12, sm: 6, lg: 4 }} key={desk.sub}>
+                    <Grid size={COLLECTION_GRID_SIZE} key={desk.sub}>
                       <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}

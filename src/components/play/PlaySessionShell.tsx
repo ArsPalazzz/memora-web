@@ -1,6 +1,7 @@
 import { Box, LinearProgress, Typography } from "@mui/material";
 import { ReactNode } from "react";
 import { VIEWPORT_SHELL_SX, VIEWPORT_TOP_SAFE_PADDING } from "../layout/viewport.constants";
+import { APP_CONTENT_COLUMN_SX } from "../layout/content.constants";
 
 interface PlaySessionShellProps {
   current?: number;
@@ -38,7 +39,7 @@ export function PlaySessionShell({
       }}
     >
       {showProgress && (
-        <Box sx={{ px: 3, mb: 2, flexShrink: 0 }}>
+        <Box sx={{ ...APP_CONTENT_COLUMN_SX, px: 3, mb: 2, flexShrink: 0 }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
             <Typography variant="body2" color="text.secondary">
               {current} / {total}
@@ -65,6 +66,7 @@ export function PlaySessionShell({
 
       <Box
         sx={{
+          ...APP_CONTENT_COLUMN_SX,
           flex: 1,
           minHeight: 0,
           display: "flex",

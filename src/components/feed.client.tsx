@@ -61,6 +61,7 @@ import { addCardToInboxRequest } from "@/services/review/review";
 import WithBottomNav from "@/components/layout/WithBottomNav";
 import Header from "./layout/Header";
 import { VIEWPORT_SHELL_SX } from "./layout/viewport.constants";
+import { APP_CONTENT_COLUMN_SX } from "./layout/content.constants";
 import { ROUTES } from "@/routes/paths";
 import { useSwipeable } from "react-swipeable";
 import CardExamplesModal from "./modals/CardExamples/CardExamples.modal";
@@ -539,6 +540,7 @@ function FeedSwipePage() {
       <Box
         ref={containerRef}
         sx={{
+          ...APP_CONTENT_COLUMN_SX,
           flex: 1,
           minHeight: 0,
           display: "flex",

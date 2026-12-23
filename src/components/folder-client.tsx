@@ -22,6 +22,7 @@ import { useProtectedRequest } from "@/utils/protected";
 import { SectionLoader } from "@/components/ui/Loader";
 import Header, { APP_HEADER_HEIGHT } from "@/components/layout/Header";
 import WithBottomNav from "@/components/layout/WithBottomNav";
+import { COLLECTION_GRID_SIZE } from "@/components/layout/content.constants";
 import { motion } from "framer-motion";
 import FolderIcon from "@mui/icons-material/Folder";
 import { DeskCard } from "@/components/ui/DeskCard";
@@ -395,7 +396,7 @@ export default function FolderClient() {
           ) : (
             <Grid container spacing={2}>
               {sortedContents.map((item, index) => (
-                <Grid size={{ xs: 12, sm: 6, lg: 4 }} key={item.sub}>
+                <Grid size={COLLECTION_GRID_SIZE} key={item.sub}>
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}

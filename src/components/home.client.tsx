@@ -42,6 +42,7 @@ import Header from "@/components/layout/Header";
 import { v4 as uuidV4 } from "uuid";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import WithBottomNav from "./layout/WithBottomNav";
+import { COLLECTION_GRID_SIZE } from "./layout/content.constants";
 import { motion } from "framer-motion";
 import LibraryBooksIcon from "@mui/icons-material/LibraryBooks";
 import { getUserDailyRequest } from "@/services/user/user";
@@ -508,7 +509,7 @@ export default function HomeClient() {
                 {folders && folders.length > 0 && (
                   <Grid container spacing={2}>
                     {folders.map((folder, index) => (
-                      <Grid size={{ xs: 12, sm: 6, lg: 4 }} key={folder.sub}>
+                      <Grid size={COLLECTION_GRID_SIZE} key={folder.sub}>
                         <motion.div
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -577,7 +578,7 @@ export default function HomeClient() {
                       );
 
                       return (
-                        <Grid size={{ xs: 12, sm: 6, lg: 4 }} key={desk.sub}>
+                        <Grid size={COLLECTION_GRID_SIZE} key={desk.sub}>
                           <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}

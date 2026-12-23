@@ -27,6 +27,7 @@ import { LIBRARY_SOURCES, PUBLIC_DESK, USER_DESKS } from "@/routes/react-query";
 import { ROUTES } from "@/routes/paths";
 import { formatCount } from "@/utils/formatCount";
 import { BOTTOM_NAV_HEIGHT } from "@/components/layout/bottom-nav.constants";
+import { APP_FIXED_CONTENT_BAR_SX } from "@/components/layout/content.constants";
 import { useNotification } from "@/context/NotificationContext";
 
 const ADD_BUTTON_HEIGHT = 72;
@@ -240,9 +241,7 @@ export default function PublicDeskClient() {
       {desk && (
         <Box
           sx={{
-            position: "fixed",
-            left: 0,
-            right: 0,
+            ...APP_FIXED_CONTENT_BAR_SX,
             bottom: BOTTOM_NAV_HEIGHT,
             px: 2,
             py: 1.5,

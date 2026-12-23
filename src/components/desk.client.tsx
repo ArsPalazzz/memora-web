@@ -11,7 +11,6 @@ import {
   Divider,
   IconButton,
   List,
-  Grid,
   ListItemButton,
   ListItemIcon,
   ListItemText,
@@ -74,6 +73,7 @@ import {
 } from "@/schemas/updateCard.schema";
 import WithBottomNav from "./layout/WithBottomNav";
 import { BOTTOM_NAV_HEIGHT } from "./layout/bottom-nav.constants";
+import { APP_FIXED_CONTENT_BAR_SX } from "./layout/content.constants";
 import { useNotification } from "@/context/NotificationContext";
 import { AnkiStyleStats } from "./ui/DeskStats";
 import NewCardModal from "./modals/NewCard/NewCard.modal";
@@ -691,29 +691,41 @@ export default function DeskClient() {
               paddingBottom: `calc(${PLAY_BUTTON_HEIGHT + 16}px + ${BOTTOM_NAV_HEIGHT})`,
             }}
           >
-              <Grid container spacing={2} sx={{ pt: 2, px: 2 }}>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 1,
-                      width: "100%",
-                    }}
-                  >
-                    <Grid size={{ xs: 12 }} mb={desk.cards.length ? 1 : 2}>
+              <Box sx={{ pt: 2, px: 2 }}>
+                    <Box mb={desk.cards.length ? 1 : 2}>
                       <Typography variant="h4" fontWeight={600}>
                         {desk.title}
                       </Typography>
-                    </Grid>
+                    </Box>
 
+                    <Box
+                      sx={{
+                        display: "grid",
+                        gridTemplateColumns: {
+                          xs: "1fr",
+                          lg: isPlaceholderData
+                            ? "1fr"
+                            : "minmax(0, 1fr) 340px",
+                        },
+                        gap: 2,
+                        alignItems: "start",
+                      }}
+                    >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 1,
+                        minWidth: 0,
+                      }}
+                    >
                     {(!!desk.cards.length || desk.stats.total_cards > 0) && (
-                      <Grid size={{ xs: 12 }}>
+                      <Box>
                         <AnkiStyleStats stats={desk.stats} />
-                      </Grid>
+                      </Box>
                     )}
 
-                    <Grid
-                      size={{ xs: 12 }}
+                    <Box
                       sx={{
                         display: "flex",
                         justifyContent: "space-between",
@@ -731,9 +743,9 @@ export default function DeskClient() {
                           onClick={() => navigate(`/desk/${sub}/cards`)}
                         />
                       )}
-                    </Grid>
+                    </Box>
 
-                    <Grid size={{ xs: 12 }}>
+                    <Box>
                       {isPlaceholderData && (
                         <Box sx={{ display: "flex", justifyContent: "center", py: 2 }}>
                           <CircularProgress size={28} />
@@ -907,17 +919,18 @@ export default function DeskClient() {
                         )}
                       </Box>
                       )}
-                    </Grid>
+                    </Box>
+                    </Box>
 
                     {!isPlaceholderData && (
-                    <>
-                    <Grid size={{ xs: 12 }} mb={1}>
+                    <Box>
+                    <Box mb={1}>
                       <Typography variant="h6" fontWeight={600}>
                         Settings
                       </Typography>
-                    </Grid>
+                    </Box>
 
-                    <Grid size={{ xs: 12 }}>
+                    <Box>
                       <List
                         sx={{
                           width: "100%",
@@ -969,21 +982,19 @@ export default function DeskClient() {
                           </React.Fragment>
                         ))}
                       </List>
-                    </Grid>
-                    </>
+                    </Box>
+                    </Box>
                     )}
-                  </Box>
-                </Grid>
+                    </Box>
+              </Box>
           </Box>
           )}
 
           {desk && !!desk.cards.length && (
             <Box
               sx={{
-                position: "fixed",
+                ...APP_FIXED_CONTENT_BAR_SX,
                 bottom: BOTTOM_NAV_HEIGHT,
-                left: 0,
-                right: 0,
                 px: 2,
                 pb: 1,
                 zIndex: 1200,
