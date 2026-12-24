@@ -8,6 +8,7 @@ export const USER_DESKS_SHORT = "user-desks-short";
 export const USER_DESK = "user-desk";
 
 export const USER_CARDS = "user-cards";
+export const USER_CARD_SEARCH = "user-card-search";
 export const USER_CARD = "user-card";
 
 export const ROOT_FOLDERS = "root-folders";

@@ -58,7 +58,7 @@ export default function DuelRaceClient() {
   if (loadError || !payload) {
     return (
       <>
-        <Header title="Duel" onBack={() => navigate(ROUTES.HOME)} />
+        <Header title="Duel" onBack={() => navigate(ROUTES.HOME)} showSearch={false} />
         <Box sx={{ p: 3, pt: APP_HEADER_HEIGHT }}>
           <Typography color="error">
             {loadError?.message ?? "Could not load duel race"}
@@ -76,6 +76,7 @@ export default function DuelRaceClient() {
     <>
       <Header
         title="Duel"
+        showSearch={false}
         onBack={() => navigate(ROUTES.duelLobby(id))}
         RightButton={
           <IconButton

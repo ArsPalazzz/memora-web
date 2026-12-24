@@ -11,6 +11,7 @@ import {
   FetchDeskResponse,
   FetchDesksResponse,
   FetchDesksShortResponse,
+  SearchCardsResult,
   GetPublicDeskResponse,
   AddToLibraryResponse,
   LibrarySource,
@@ -32,6 +33,7 @@ import {
   DELETE_CARD_API,
   FETCH_ARCHIVED_DESKS_API,
   FETCH_CARD_API,
+  SEARCH_CARDS_API,
   FETCH_CARDS_TO_PLAY_API,
   FETCH_DESK_API,
   FETCH_DESK_CARDS_API,
@@ -52,6 +54,18 @@ import {
   PINNED_FOLDERS_API,
   pinFolderApi,
 } from "@/routes/api";
+
+export async function searchCardsRequest(
+  query: string,
+  token: string
+): Promise<SearchCardsResult[]> {
+  return handleApiRequest(
+    api.get(SEARCH_CARDS_API, {
+      params: { q: query },
+      headers: { Authorization: `Bearer ${token}` },
+    })
+  );
+}
 
 export async function fetchMyDesksRequest(
   token: string

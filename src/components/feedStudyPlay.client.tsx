@@ -79,7 +79,7 @@ export default function FeedStudyPlay({ preferredMode }: FeedStudyPlayProps) {
   return (
     <WithBottomNav>
       <Box sx={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }}>
-        <Header title={`Feed — ${modeLabel}`} />
+        <Header title={`Feed — ${modeLabel}`} showSearch={false} />
 
         {loading && !sessionId && !empty && !error && <FullPageLoader />}
 

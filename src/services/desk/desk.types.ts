@@ -32,6 +32,15 @@ export interface FetchDesksShortResponse {
   folderSub: string | null;
 }
 
+export interface SearchCardsResult {
+  sub: string;
+  frontVariants: string[];
+  backVariants: string[];
+  deskSub: string;
+  deskTitle: string;
+  isInbox: boolean;
+}
+
 export interface DeskSettings {
   cards_per_session: number;
   card_orientation: CARD_ORIENTATION;

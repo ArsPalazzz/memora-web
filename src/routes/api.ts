@@ -40,6 +40,7 @@ export const addDeskToLibraryApi = (sub: string) =>
 export const CREATE_DESK_API = "/desks/create";
 export const UPDATE_FEED_SETTINGS_API = "/feed/settings";
 export const FETCH_CARD_API = (sub: string) => `/cards/${sub}`;
+export const SEARCH_CARDS_API = "/cards/search";
 export const FETCH_DESK_API = (sub: string) => `/desks/${sub}`;
 export const getPublicDeskApi = (sub: string) => `/desks/${encodeURIComponent(sub)}/public`;
 export const FETCH_DESK_CARDS_API = (sub: string) => `/desks/${sub}/cards`;

@@ -4,6 +4,7 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { APP_HEADER_HEIGHT } from "./header.constants";
 import { APP_HEADER_Z_INDEX } from "./overlay.constants";
 import { APP_CONTENT_COLUMN_SX } from "./content.constants";
+import { CardSearchButton } from "@/components/ui/CardSearch";
 
 export { APP_HEADER_HEIGHT };
 
@@ -11,10 +12,12 @@ export default function Header({
   title,
   onBack,
   RightButton,
+  showSearch = true,
 }: {
   title: string;
   onBack?: () => void;
   RightButton?: React.ReactNode;
+  showSearch?: boolean;
 }) {
   const backHandledRef = useRef(false);
 
@@ -88,7 +91,10 @@ export default function Header({
             </Typography>
           </Box>
 
-          {RightButton}
+          <Box sx={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
+            {showSearch && <CardSearchButton />}
+            {RightButton}
+          </Box>
         </Box>
       </Box>
 
