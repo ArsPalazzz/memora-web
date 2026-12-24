@@ -19,6 +19,8 @@ import { USER_CARD_SEARCH } from "@/routes/react-query";
 import { useProtectedRequest } from "@/utils/protected";
 import { searchCardsRequest } from "@/services/desk/desk";
 import { APP_CONTENT_MAX_WIDTH } from "@/components/layout/content.constants";
+import { BOTTOM_SHEET_Z_INDEX } from "@/components/layout/overlay.constants";
+import { VIEWPORT_TOP_SAFE_PADDING } from "@/components/layout/viewport.constants";
 
 const SEARCH_MIN_LENGTH = 2;
 const SEARCH_DEBOUNCE_MS = 250;
@@ -116,12 +118,13 @@ function CardSearchDialog({
       onClose={onClose}
       fullWidth
       maxWidth="sm"
+      sx={{ zIndex: BOTTOM_SHEET_Z_INDEX }}
       slotProps={{
         paper: {
           sx: {
             width: "100%",
             maxWidth: { xs: "100%", sm: APP_CONTENT_MAX_WIDTH },
-            m: { xs: 0, sm: 2 },
+            m: { xs: 0, sm: 3 },
             height: { xs: "100%", sm: "auto" },
             maxHeight: { xs: "100%", sm: "80dvh" },
             borderRadius: { xs: 0, sm: 2 },
@@ -129,7 +132,16 @@ function CardSearchDialog({
         },
       }}
     >
-      <Box sx={{ p: 2, display: "flex", alignItems: "center", gap: 1 }}>
+      <Box
+        sx={{
+          px: 2,
+          pb: 1.5,
+          pt: { xs: VIEWPORT_TOP_SAFE_PADDING, sm: 3 },
+          display: "flex",
+          alignItems: "flex-start",
+          gap: 1,
+        }}
+      >
         <TextField
           autoFocus
           fullWidth
@@ -150,12 +162,22 @@ function CardSearchDialog({
             ) : undefined,
           }}
         />
-        <IconButton aria-label="Close search" onClick={onClose}>
+        <IconButton
+          aria-label="Close search"
+          onClick={onClose}
+          sx={{ mt: 0.5 }}
+        >
           <CloseIcon />
         </IconButton>
       </Box>
 
-      <List sx={{ overflowY: "auto", px: 1, pb: 2 }}>
+      <List
+        sx={{
+          overflowY: "auto",
+          px: 1,
+          pb: { xs: "calc(16px + env(safe-area-inset-bottom, 0px))", sm: 2 },
+        }}
+      >
         {results.map((card) => {
           const front = card.frontVariants[0] ?? "";
           const back = card.backVariants[0] ?? "";
