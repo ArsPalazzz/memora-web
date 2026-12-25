@@ -366,7 +366,17 @@ export default function FolderClient() {
       {isLoading ? (
         <SectionLoader minHeight="50vh" />
       ) : (
-        <Box sx={{ px: 2, pt: 2, pb: 2 }}>
+        <Box
+          sx={{
+            px: 2,
+            pt: sortedContents.length ? 2 : 0,
+            pb: 2,
+            flex: 1,
+            minHeight: 0,
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
           {!!contents?.length && (
             <Box
               sx={{
@@ -532,7 +542,7 @@ const EmptyState = ({
 }) => (
   <Box
     sx={{
-      height: "100%",
+      flex: 1,
       minHeight: "300px",
       display: "flex",
       flexDirection: "column",
