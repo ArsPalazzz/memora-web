@@ -109,7 +109,7 @@ export default function AnkiImportClient() {
   };
 
   const pollJob = async (jobSub: string) => {
-    const pollIntervalMs = 400;
+    const pollIntervalMs = 100;
 
     while (true) {
       const status = await call((token) => getAnkiImportJobRequest(jobSub, token));
