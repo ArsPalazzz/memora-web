@@ -356,7 +356,7 @@ export default function FolderClient() {
   );
 
   return (
-    <WithBottomNav>
+    <WithBottomNav fill={false}>
       <Header
         title={folderInfo?.title ?? folderTitleFromNav ?? "Folder"}
         RightButton={<RightButtons />}

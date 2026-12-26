@@ -411,12 +411,13 @@ export default function HomeClient() {
   };
 
   return (
-    <WithBottomNav>
+    <WithBottomNav fill={false}>
       <Box
         sx={{
           display: "flex",
           flexDirection: "column",
-          height: "100dvh",
+          flex: 1,
+          minHeight: "100%",
           overflow:
             (activeTab === 0 && folders && !folders.length) ||
             (activeTab === 1 && desks && !desks.length)

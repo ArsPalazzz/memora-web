@@ -6,9 +6,18 @@ import { APP_CONTENT_COLUMN_SX } from "./content.constants";
 
 interface WithBottomNavProps {
   children: ReactNode;
+  /**
+   * When true, the content column is locked to the viewport so nested panes
+   * can scroll internally. When false, the column grows with page content and
+   * the shell scrolls above the footer.
+   */
+  fill?: boolean;
 }
 
-export default function WithBottomNav({ children }: WithBottomNavProps) {
+export default function WithBottomNav({
+  children,
+  fill = true,
+}: WithBottomNavProps) {
   return (
     <>
       <Box
@@ -37,10 +46,11 @@ export default function WithBottomNav({ children }: WithBottomNavProps) {
           <Box
             sx={{
               ...APP_CONTENT_COLUMN_SX,
-              flex: 1,
-              minHeight: 0,
               display: "flex",
               flexDirection: "column",
+              ...(fill
+                ? { flex: 1, minHeight: 0 }
+                : { flex: "1 0 auto", minHeight: "100%" }),
             }}
           >
             {children}

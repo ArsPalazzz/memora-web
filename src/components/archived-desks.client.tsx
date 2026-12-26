@@ -58,7 +58,7 @@ export default function ArchivedDesksClient() {
   if (!authenticated) return null;
 
   return (
-    <WithBottomNav>
+    <WithBottomNav fill={false}>
       <Box sx={{ position: "relative" }}>
         <Header
           title="Archived Decks"
