@@ -7,7 +7,6 @@ export interface EditCardFormProps {
   errors: FieldErrors<UpdateCardValues>;
   onClose: () => void;
   control: Control<UpdateCardValues>;
-  examples: string[];
   onRegenerateExamples?: () => void;
   isRegeneratingExamples?: boolean;
   imageUrl?: string | null;

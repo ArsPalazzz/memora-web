@@ -4,13 +4,16 @@ import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
 import { EditCardFormProps } from "./EditCard.types";
 import { useFieldArray } from "react-hook-form";
 import { useState, useEffect, useRef } from "react";
+import { flushSync } from "react-dom";
 import { CardImage } from "@/components/ui/CardImage";
+import CardExamplesEditor, {
+  CardExamplesEditorHandle,
+} from "@/components/ui/CardExamplesEditor";
 
 const EditCard = ({
   onSubmit,
   control,
   errors,
-  examples,
   onRegenerateExamples,
   isRegeneratingExamples = false,
   imageUrl,
@@ -37,9 +40,17 @@ const EditCard = ({
     name: "back",
   });
 
+  const { fields: exampleFields, replace: replaceExamples } = useFieldArray({
+    control,
+    name: "examples",
+  });
+
+  const examples = exampleFields.map((field) => field.value);
+
   const [frontInput, setFrontInput] = useState("");
   const [backInput, setBackInput] = useState("");
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const examplesEditorRef = useRef<CardExamplesEditorHandle>(null);
 
   const theme = useTheme();
 
@@ -72,8 +83,15 @@ const EditCard = ({
 
   return (
     <Box
+      id="edit-card-form"
       component="form"
-      onSubmit={onSubmit}
+      onSubmit={(event) => {
+        flushSync(() => {
+          const next = examplesEditorRef.current?.flush() ?? examples;
+          replaceExamples(next.map((value) => ({ value })));
+        });
+        void onSubmit(event);
+      }}
       sx={{
         display: "flex",
         flexDirection: "column",
@@ -210,7 +228,7 @@ const EditCard = ({
           }}
         >
           <Typography sx={{ fontWeight: 500, fontSize: "0.9rem" }}>
-            Examples ({examples.length})
+            Examples ({examples.filter((example) => example.trim()).length})
           </Typography>
           {onRegenerateExamples && (
             <Button
@@ -231,29 +249,14 @@ const EditCard = ({
           )}
         </Box>
 
-        {examples.length > 0 ? (
-          <Box
-            sx={{
-              maxHeight: 150,
-              overflowY: "auto",
-              bgcolor: alpha(theme.palette.background.default, 0.25),
-              borderRadius: 1,
-              p: 2,
-              fontSize: "0.875rem",
-              lineHeight: 1.5,
-            }}
-          >
-            {examples.map((example, index) => (
-              <Box key={index} sx={{ mb: 1 }}>
-                {index + 1}. {example}
-              </Box>
-            ))}
-          </Box>
-        ) : (
-          <Typography variant="body2" color="text.secondary">
-            No examples yet.
-          </Typography>
-        )}
+        <CardExamplesEditor
+          ref={examplesEditorRef}
+          examples={examples}
+          disabled={isRegeneratingExamples}
+          onChange={(next) =>
+            replaceExamples(next.map((value) => ({ value })))
+          }
+        />
       </Box>
     </Box>
   );

@@ -190,6 +190,7 @@ export interface UpdateCardParams {
   payload: {
     front: string[];
     back: string[];
+    examples?: string[];
   };
 }
 

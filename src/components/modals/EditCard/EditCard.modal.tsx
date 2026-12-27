@@ -20,7 +20,6 @@ export default function EditCardModal(props: EditCardModalProps) {
     errors,
     register,
     control,
-    examples,
     onDelete,
     onRegenerateExamples,
     isRegeneratingExamples,
@@ -73,7 +72,6 @@ export default function EditCardModal(props: EditCardModalProps) {
           errors={errors}
           register={register}
           control={control}
-          examples={examples}
           onRegenerateExamples={onRegenerateExamples}
           isRegeneratingExamples={isRegeneratingExamples}
           imageUrl={imageUrl}
@@ -88,7 +86,7 @@ export default function EditCardModal(props: EditCardModalProps) {
         <Button onClick={onClose} variant="outlined">
           Cancel
         </Button>
-        <Button onClick={onSubmit} variant="contained">
+        <Button type="submit" form="edit-card-form" variant="contained">
           Update
         </Button>
       </DialogActions>

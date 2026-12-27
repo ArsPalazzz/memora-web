@@ -12,7 +12,12 @@ import {
   Typography,
 } from "@mui/material";
 import AutorenewIcon from "@mui/icons-material/Autorenew";
+import { useEffect, useRef, useState } from "react";
 import { CardExamplesModalProps } from "./CardExamples.types";
+import CardExamplesEditor, {
+  CardExamplesEditorHandle,
+} from "@/components/ui/CardExamplesEditor";
+import { normalizeCardExamples } from "@/utils/cardExamples";
 
 export default function CardExamplesModal(props: CardExamplesModalProps) {
   const {
@@ -22,10 +27,22 @@ export default function CardExamplesModal(props: CardExamplesModalProps) {
     canRegenerate = false,
     isRegenerating = false,
     onRegenerate,
+    canEdit = false,
+    isSaving = false,
+    onSave,
   } = props;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const hasFewExamples = examples.length < 3;
+  const [draftExamples, setDraftExamples] = useState(examples);
+  const editorRef = useRef<CardExamplesEditorHandle>(null);
+  const hasFewExamples = draftExamples.length < 3;
+  const busy = isRegenerating || isSaving;
+
+  useEffect(() => {
+    if (open) {
+      setDraftExamples(examples);
+    }
+  }, [open, examples]);
 
   return (
     <Dialog
@@ -51,7 +68,14 @@ export default function CardExamplesModal(props: CardExamplesModalProps) {
       </DialogTitle>
 
       <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        {examples.length > 0 ? (
+        {canEdit ? (
+          <CardExamplesEditor
+            ref={editorRef}
+            examples={draftExamples}
+            onChange={setDraftExamples}
+            disabled={busy}
+          />
+        ) : examples.length > 0 ? (
           <Box
             sx={{
               maxHeight: 250,
@@ -82,27 +106,44 @@ export default function CardExamplesModal(props: CardExamplesModalProps) {
         )}
       </DialogContent>
 
-      {(canRegenerate && onRegenerate) && (
-        <DialogActions sx={{ px: 3, pb: 2, justifyContent: "space-between" }}>
-          <Button onClick={onClose} variant="outlined">
-            Close
-          </Button>
-          <Button
-            onClick={onRegenerate}
-            variant="contained"
-            disabled={isRegenerating}
-            startIcon={
-              isRegenerating ? (
-                <CircularProgress size={18} color="inherit" />
-              ) : (
-                <AutorenewIcon />
-              )
-            }
-          >
-            {isRegenerating ? "Generating..." : "Regenerate examples"}
-          </Button>
-        </DialogActions>
-      )}
+      <DialogActions sx={{ px: 3, pb: 2, justifyContent: "space-between" }}>
+        <Button onClick={onClose} variant="outlined" disabled={busy}>
+          Close
+        </Button>
+        <Box sx={{ display: "flex", gap: 1 }}>
+          {canRegenerate && onRegenerate && (
+            <Button
+              onClick={onRegenerate}
+              variant={canEdit ? "outlined" : "contained"}
+              disabled={busy}
+              startIcon={
+                isRegenerating ? (
+                  <CircularProgress size={18} color="inherit" />
+                ) : (
+                  <AutorenewIcon />
+                )
+              }
+            >
+              {isRegenerating ? "Generating..." : "Regenerate"}
+            </Button>
+          )}
+          {canEdit && onSave && (
+            <Button
+              onClick={() =>
+                onSave(
+                  normalizeCardExamples(
+                    editorRef.current?.flush() ?? draftExamples
+                  )
+                )
+              }
+              variant="contained"
+              disabled={busy}
+            >
+              {isSaving ? "Saving..." : "Save"}
+            </Button>
+          )}
+        </Box>
+      </DialogActions>
     </Dialog>
   );
 }

@@ -56,6 +56,7 @@ import {
   fetchMyDesksShortRequest,
   getFoldersFlatRequest,
   regenerateCardExamplesRequest,
+  updateCardRequest,
 } from "@/services/desk/desk";
 import { addCardToInboxRequest } from "@/services/review/review";
 import WithBottomNav from "@/components/layout/WithBottomNav";
@@ -493,6 +494,43 @@ function FeedSwipePage() {
           ? `Generated ${data.examples.length} examples`
           : "No examples could be generated"
       );
+    },
+    onError: (err) => {
+      console.warn(err);
+      notifyError(err.message);
+    },
+  });
+
+  const saveExamplesMutation = useMutation({
+    mutationFn: (payload: {
+      cardSub: string;
+      front: string[];
+      back: string[];
+      examples: string[];
+      token: string;
+    }) =>
+      call(() =>
+        updateCardRequest(
+          {
+            card_sub: payload.cardSub,
+            payload: {
+              front: payload.front,
+              back: payload.back,
+              examples: payload.examples,
+            },
+          },
+          payload.token
+        )
+      ),
+    onSuccess: (_data, variables) => {
+      setCards((prev) =>
+        prev.map((card) =>
+          card.sub === variables.cardSub
+            ? { ...card, examples: variables.examples }
+            : card
+        )
+      );
+      notifySuccess("Examples saved");
     },
     onError: (err) => {
       console.warn(err);
@@ -1157,10 +1195,21 @@ function FeedSwipePage() {
           open={showExamples}
           onClose={() => setShowExamples(false)}
           canRegenerate={canRegenerateExamples}
+          canEdit={canRegenerateExamples}
           isRegenerating={regenerateExamplesMutation.isPending}
+          isSaving={saveExamplesMutation.isPending}
           onRegenerate={() =>
             regenerateExamplesMutation.mutate({
               cardSub: currentCard.sub,
+              token: accessToken!,
+            })
+          }
+          onSave={(examples) =>
+            saveExamplesMutation.mutate({
+              cardSub: currentCard.sub,
+              front: currentCard.text,
+              back: currentCard.backVariants,
+              examples,
               token: accessToken!,
             })
           }

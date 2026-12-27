@@ -48,6 +48,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import ShareIcon from "@mui/icons-material/Share";
 import SportsEsportsIcon from "@mui/icons-material/SportsEsports";
 import AddIcon from "@mui/icons-material/Add";
+import { normalizeCardExamples } from "@/utils/cardExamples";
 import DeleteIcon from "@mui/icons-material/Delete";
 import ArchiveIcon from "@mui/icons-material/Archive";
 import { useForm } from "react-hook-form";
@@ -152,7 +153,6 @@ export default function DeskClient() {
   const [createCardModal, setCreateCardModal] = useState(false);
   const [updateDeskModal, setUpdateDeskModal] = useState(false);
   const [updateCardModalSub, setUpdateCardModalSub] = useState("");
-  const [editCardExamples, setEditCardExamples] = useState<string[]>([]);
   const [editCardImageUrl, setEditCardImageUrl] = useState<string | null>(null);
   const [deleteDeskModal, setDeleteDeskModal] = useState(false);
   const [openSheet, setOpenSheet] = useState<null | string>(null);
@@ -188,12 +188,13 @@ export default function DeskClient() {
     handleSubmit: handleSubmitUpdateCard,
     register: registerUpdateCard,
     reset: resetUpdateCard,
+    getValues: getUpdateCardValues,
     formState: { errors: errorsUpdateCard },
     control: controlUpdateCard,
   } = useForm<UpdateCardValues>({
     resolver: zodResolver(updateCardSchema),
     mode: "onChange",
-    defaultValues: { front: [], back: [] },
+    defaultValues: { front: [], back: [], examples: [] },
   });
 
   const onCreateSubmit = (data: CreateCardValues) => {
@@ -363,6 +364,9 @@ export default function DeskClient() {
       const values = {
         front: payload.data.front.map((item) => item.value),
         back: payload.data.back.map((item) => item.value),
+        examples: normalizeCardExamples(
+          payload.data.examples.map((item) => item.value)
+        ),
       };
 
       const data = { card_sub: updateCardModalSub, payload: values };
@@ -465,7 +469,10 @@ export default function DeskClient() {
     mutationFn: (payload: { cardSub: string; token: string }) =>
       call(() => regenerateCardExamplesRequest(payload.cardSub, payload.token)),
     onSuccess: (data) => {
-      setEditCardExamples(data.examples);
+      resetUpdateCard({
+        ...getUpdateCardValues(),
+        examples: data.examples.map((value) => ({ value })),
+      });
       notifySuccess(
         data.examples.length > 0
           ? `Generated ${data.examples.length} examples`
@@ -555,8 +562,8 @@ export default function DeskClient() {
       resetUpdateCard({
         front: el.front_variants.map((item) => ({ value: item })),
         back: el.back_variants.map((item) => ({ value: item })),
+        examples: (el.examples ?? []).map((item) => ({ value: item })),
       });
-      setEditCardExamples(el.examples ?? []);
       setEditCardImageUrl(el.image_url ?? null);
     }
   }, [desk, updateCardModalSub, resetUpdateCard]);
@@ -1076,7 +1083,6 @@ export default function DeskClient() {
           register={registerUpdateCard}
           onSubmit={handleSubmitUpdateCard(onUpdateCardSubmit)}
           control={controlUpdateCard}
-          examples={editCardExamples}
           onRegenerateExamples={() =>
             regenerateExamplesMutation.mutate({
               cardSub: updateCardModalSub,
