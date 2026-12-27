@@ -189,7 +189,12 @@ export default function DeskClient() {
     register: registerUpdateCard,
     reset: resetUpdateCard,
     getValues: getUpdateCardValues,
-    formState: { errors: errorsUpdateCard },
+    setValue: setUpdateCardValue,
+    formState: {
+      errors: errorsUpdateCard,
+      isDirty: isUpdateCardDirty,
+      dirtyFields: updateCardDirtyFields,
+    },
     control: controlUpdateCard,
   } = useForm<UpdateCardValues>({
     resolver: zodResolver(updateCardSchema),
@@ -1083,6 +1088,7 @@ export default function DeskClient() {
           register={registerUpdateCard}
           onSubmit={handleSubmitUpdateCard(onUpdateCardSubmit)}
           control={controlUpdateCard}
+          setValue={setUpdateCardValue}
           onRegenerateExamples={() =>
             regenerateExamplesMutation.mutate({
               cardSub: updateCardModalSub,
@@ -1090,6 +1096,9 @@ export default function DeskClient() {
             })
           }
           isRegeneratingExamples={regenerateExamplesMutation.isPending}
+          isUpdating={updateCardMutation.isPending}
+          isDirty={isUpdateCardDirty}
+          examplesDirty={!!updateCardDirtyFields.examples}
           imageUrl={editCardImageUrl}
           onImageSelected={(file) => uploadCardImageMutation.mutate(file)}
           onImageDelete={() => deleteCardImageMutation.mutate()}

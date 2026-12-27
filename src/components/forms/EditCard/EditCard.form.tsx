@@ -13,9 +13,11 @@ import CardExamplesEditor, {
 const EditCard = ({
   onSubmit,
   control,
+  setValue,
   errors,
   onRegenerateExamples,
   isRegeneratingExamples = false,
+  onExampleDraftChange,
   imageUrl,
   onImageSelected,
   onImageDelete,
@@ -44,6 +46,12 @@ const EditCard = ({
     control,
     name: "examples",
   });
+
+  const updateExamples = (next: string[]) => {
+    const values = next.map((value) => ({ value }));
+    replaceExamples(values);
+    setValue("examples", values, { shouldDirty: true });
+  };
 
   const examples = exampleFields.map((field) => field.value);
 
@@ -87,8 +95,7 @@ const EditCard = ({
       component="form"
       onSubmit={(event) => {
         flushSync(() => {
-          const next = examplesEditorRef.current?.flush() ?? examples;
-          replaceExamples(next.map((value) => ({ value })));
+          examplesEditorRef.current?.flush();
         });
         void onSubmit(event);
       }}
@@ -253,9 +260,8 @@ const EditCard = ({
           ref={examplesEditorRef}
           examples={examples}
           disabled={isRegeneratingExamples}
-          onChange={(next) =>
-            replaceExamples(next.map((value) => ({ value })))
-          }
+          onDraftChange={onExampleDraftChange}
+          onChange={updateExamples}
         />
       </Box>
     </Box>

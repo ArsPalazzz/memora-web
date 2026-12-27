@@ -11,6 +11,7 @@ import { forwardRef, useImperativeHandle, useState } from "react";
 
 export interface CardExamplesEditorHandle {
   flush: () => string[];
+  hasDraft: () => boolean;
 }
 
 const CardExamplesEditor = forwardRef<
@@ -18,33 +19,40 @@ const CardExamplesEditor = forwardRef<
   {
     examples: string[];
     onChange: (examples: string[]) => void;
+    onDraftChange?: (hasDraft: boolean) => void;
     disabled?: boolean;
   }
 >(function CardExamplesEditor(
-  { examples, onChange, disabled = false },
+  { examples, onChange, onDraftChange, disabled = false },
   ref
 ) {
   const [draft, setDraft] = useState("");
 
+  const updateDraft = (value: string) => {
+    setDraft(value);
+    onDraftChange?.(value.trim().length > 0);
+  };
+
   const addDraft = (raw = draft) => {
     const trimmed = raw.trim();
     if (!trimmed) {
-      setDraft("");
+      updateDraft("");
       return examples;
     }
     if (examples.some((example) => example.trim() === trimmed)) {
-      setDraft("");
+      updateDraft("");
       return examples;
     }
 
     const next = [...examples, trimmed];
     onChange(next);
-    setDraft("");
+    updateDraft("");
     return next;
   };
 
   useImperativeHandle(ref, () => ({
     flush: () => addDraft(),
+    hasDraft: () => draft.trim().length > 0,
   }));
 
   return (
@@ -90,7 +98,7 @@ const CardExamplesEditor = forwardRef<
       <TextField
         label="Add example"
         value={draft}
-        onChange={(event) => setDraft(event.target.value)}
+        onChange={(event) => updateDraft(event.target.value)}
         onBlur={() => addDraft()}
         onKeyDown={(event) => {
           if (event.key === "Enter" && !event.shiftKey) {

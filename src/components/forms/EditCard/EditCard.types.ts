@@ -1,5 +1,5 @@
 import { UpdateCardValues } from "@/schemas/updateCard.schema";
-import { Control, FieldErrors, UseFormRegister } from "react-hook-form";
+import { Control, FieldErrors, UseFormRegister, UseFormSetValue } from "react-hook-form";
 
 export interface EditCardFormProps {
   onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
@@ -7,8 +7,10 @@ export interface EditCardFormProps {
   errors: FieldErrors<UpdateCardValues>;
   onClose: () => void;
   control: Control<UpdateCardValues>;
+  setValue: UseFormSetValue<UpdateCardValues>;
   onRegenerateExamples?: () => void;
   isRegeneratingExamples?: boolean;
+  onExampleDraftChange?: (hasDraft: boolean) => void;
   imageUrl?: string | null;
   onImageSelected?: (file: File) => void;
   onImageDelete?: () => void;
