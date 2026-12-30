@@ -5,10 +5,16 @@ import {
   FOLDERS_FLAT,
   PINNED_FOLDERS,
   ROOT_FOLDERS,
+  USER_CARD,
+  USER_CARD_SEARCH,
+  USER_CARDS,
+  USER_DAILY,
   USER_DESK,
   USER_DESKS,
   USER_DESKS_SHORT,
   USER_FOLDERS,
+  USER_INBOX_SUMMARY,
+  USER_REVIEW_SUMMARY,
 } from "@/routes/react-query";
 import {
   FetchDeskResponse,
@@ -79,4 +85,24 @@ export async function invalidateDeskListQueries(queryClient: QueryClient) {
       queryClient.invalidateQueries({ queryKey, refetchType: "all" })
     )
   );
+}
+
+export async function invalidateAfterAnkiImport(queryClient: QueryClient) {
+  queryClient.removeQueries({ queryKey: [USER_DESK] });
+  queryClient.removeQueries({ queryKey: [USER_CARDS] });
+  queryClient.removeQueries({ queryKey: [USER_CARD] });
+  queryClient.removeQueries({ queryKey: [USER_CARD_SEARCH] });
+
+  await Promise.all([
+    invalidateDeskListQueries(queryClient),
+    queryClient.invalidateQueries({ queryKey: [USER_DAILY], refetchType: "all" }),
+    queryClient.invalidateQueries({
+      queryKey: [USER_REVIEW_SUMMARY],
+      refetchType: "all",
+    }),
+    queryClient.invalidateQueries({
+      queryKey: [USER_INBOX_SUMMARY],
+      refetchType: "all",
+    }),
+  ]);
 }

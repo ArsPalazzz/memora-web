@@ -30,7 +30,7 @@ import {
 import { useNotification } from "@/context/NotificationContext";
 import { DEFAULT_DESK_LANGUAGE_SETTINGS } from "@/constants/language.const";
 import { useQueryClient } from "@tanstack/react-query";
-import { invalidateDeskListQueries } from "@/utils/invalidateDeskQueries";
+import { invalidateAfterAnkiImport } from "@/utils/invalidateDeskQueries";
 
 type Step = "upload" | "preview" | "importing" | "done";
 
@@ -137,7 +137,7 @@ export default function AnkiImportClient() {
         }
 
         setImportSummary(parts.length ? parts.join(" · ") : "Nothing new to import");
-        await invalidateDeskListQueries(queryClient);
+        await invalidateAfterAnkiImport(queryClient);
         setStep("done");
         notifySuccess("Import finished");
         return;
@@ -337,7 +337,7 @@ export default function AnkiImportClient() {
               <Button
                 variant="contained"
                 onClick={() => {
-                  void invalidateDeskListQueries(queryClient).finally(() =>
+                  void invalidateAfterAnkiImport(queryClient).finally(() =>
                     navigate("/home")
                   );
                 }}
