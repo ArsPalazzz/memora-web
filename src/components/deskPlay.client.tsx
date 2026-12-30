@@ -6,6 +6,7 @@ import { useProtectedRequest } from "@/utils/protected";
 import { startDeskSessionRequest } from "@/services/games/games";
 import { FullPageLoader } from "./ui/Loader";
 import { PlayScreen } from "./play/PlayScreen";
+import { leavePlaySession } from "./play/usePlayExitOnBack";
 
 export default function PlayDeskPage() {
   const params = useParams() as { id: string };
@@ -35,7 +36,7 @@ export default function PlayDeskPage() {
   const handleLeave = () => {
     const from =
       (location.state as { from?: string } | null)?.from ?? `/desk/${deskSub}`;
-    navigate(from, { replace: true });
+    leavePlaySession(navigate, from);
   };
 
   if (!sessionId && startSessionMutation.isPending) {
